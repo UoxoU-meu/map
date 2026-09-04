@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="原神の宝箱・探索アチーブカウントと釣りスポットをまとめたページ">
+<title>原神 探索データまとめ</title>
+<style>
+  :root {
+    --bg: #f4f8ff;
+    --card: rgba(255,255,255,.88);
+    --text: #334155;
+    --muted: #718096;
+    --line: #dbe7f5;
+    --accent: #73b9e6;
+    --accent2: #a8d8f0;
+    --shadow: 0 10px 30px rgba(73, 116, 155, .12);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(circle at 10% 0%, rgba(190,225,250,.65), transparent 30%),
+      radial-gradient(circle at 90% 10%, rgba(221,239,255,.8), transparent 28%),
+      var(--bg);
+    line-height: 1.7;
+  }
+  a { color: inherit; }
+  .hero {
+    padding: 52px 20px 34px;
+    text-align: center;
+  }
+  .hero .eyebrow {
+    display: inline-block;
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.8);
+    color: #5f91b5;
+    font-size: .85rem;
+    box-shadow: 0 5px 20px rgba(73,116,155,.08);
+  }
+  h1 {
+    margin: 12px 0 8px;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    letter-spacing: .02em;
+  }
+  .subtitle { color: var(--muted); margin: 0 auto; max-width: 680px; }
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(12px);
+    background: rgba(244,248,255,.78);
+    border-bottom: 1px solid rgba(219,231,245,.9);
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: auto;
+    padding: 10px 16px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+  }
+  nav a {
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.8);
+    border: 1px solid var(--line);
+    font-size: .9rem;
+  }
+  main { max-width: 1100px; margin: 0 auto; padding: 22px 16px 70px; }
+  section { scroll-margin-top: 70px; }
+  .section-title {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 34px 0 14px;
+  }
+  .section-title h2 { margin: 0; font-size: 1.55rem; }
+  .section-title p { margin: 0; color: var(--muted); font-size: .9rem; }
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(219,231,245,.9);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+  }
+  th, td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+    white-space: nowrap;
+  }
+  th {
+    background: #eaf5fd;
+    color: #4d7592;
+    font-weight: 700;
+  }
+  td.area { text-align: left; font-weight: 650; }
+  tbody tr:hover { background: rgba(234,245,253,.55); }
+  tbody tr:last-child td { border-bottom: 0; }
+  .legend {
+    padding: 13px 16px;
+    color: var(--muted);
+    font-size: .82rem;
+    border-top: 1px solid var(--line);
+  }
+  .fishing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .fishing-card {
+    background: var(--card);
+    border: 1px solid rgba(219,231,245,.9);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .fishing-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .fishing-card h3 { margin: 0; font-size: 1.2rem; }
+  .fishing-card-head span {
+    color: var(--muted);
+    font-size: .75rem;
+  }
+  .image-placeholder {
+    min-height: 240px;
+    border: 2px dashed #b9d7eb;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    text-align: center;
+    padding: 24px;
+    background: linear-gradient(135deg, rgba(238,248,255,.9), rgba(250,252,255,.95));
+  }
+  .placeholder-icon { font-size: 2.5rem; margin-bottom: 4px; }
+  .image-placeholder strong { color: #557f9d; }
+  .image-placeholder p { margin: 5px 0 0; color: var(--muted); font-size: .8rem; }
+  code {
+    background: #edf4f8;
+    border-radius: 6px;
+    padding: 2px 5px;
+  }
+  .fishing-note { margin: 10px 2px 0; color: var(--muted); font-size: .78rem; }
+  .back { display: block; margin-top: 22px; text-align: center; color: #5f91b5; text-decoration: none; }
+  footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 0 16px 35px; }
+  @media (max-width: 720px) {
+    .hero { padding-top: 38px; }
+    .fishing-grid { grid-template-columns: 1fr; }
+    .section-title { display: block; }
+    .section-title p { margin-top: 4px; }
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="hero">
+  <span class="eyebrow"></span>
+  <h1>🌟 原神 探索データまとめ</h1>
+  <p class="subtitle">地域ごとの宝箱・探索アチーブカウントと、釣りスポットを見やすくまとめるためのページ。</p>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#chests"> 宝箱・アチーブ</a>
+    <a href="#fishing"> 釣りスポット</a>
+  </div>
+</nav>
+
+<main>
+  <section id="chests">
+    <div class="section-title">
+      <h2> 地域別アチーブカウント</h2>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>エリア名 / アチーブカウント</th>
+              <th>宝箱</th>
+              <th>仙霊 </th>
+              <th>雷霊</th>
+              <th>時間制限挑戦</th>
+            </tr>
+          </thead>
+          <tbody id="chest-table-body"></tbody>
+        </table>
+      </div>
+      <div class="legend"></div>
+    </div>
+  </section>
+
+  <section id="fishing">
+    <div class="section-title">
+      <h2>🎣 釣りスポット</h2>
+      <p>画像はあとから追加できるように仮枠にしています</p>
+    </div>
+
+    <div class="fishing-grid" id="fishing-grid"></div>
+
+    <a class="back" href="#top">↑ ページ上部へ</a>
+  </section>
+</main>
+
+<footer>
+  個人・フレンド向けの探索メモページ
+</footer>
+
+<script src="genshin_data.js"></script>
+<script src="genshin_renderer.js"></script>
+</body>
+</html>
