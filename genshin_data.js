@@ -22,7 +22,9 @@ const chestData = [
   { area: "ナタ4 ", chests: "169", seelie: "-", electroSeelie: "-", challenges: "32" },
   { area: "ナド・クライ1 ", chests: "299", seelie: "-", electroSeelie: "-", challenges: "13" },
   { area: "ナド・クライ2 ", chests: "229", seelie: "-", electroSeelie: "-", challenges: "-" },
-  { area: "モンド2 ", chests: "222", seelie: "-", electroSeelie: "-", challenges: "37" }
+  { area: "モンド2 ", chests: "222", seelie: "-", electroSeelie: "-", challenges: "37" },
+  { area: "ナド・クライ3 ", chests: "224", seelie: "-", electroSeelie: "-", challenges: "-" },
+  { area: "スネージナヤ ", chests: "345", seelie: "13", electroSeelie: "-", challenges: "31" }
 ];
 
 const fishingData = [
@@ -33,5 +35,31 @@ const fishingData = [
   { id: "fontaine", name: "フォンテーヌ", fileName: "fontaine" },
   { id: "natlan", name: "ナタ", fileName: "natlan" },
   { id: "nod-krai", name: "ナド・クライ", fileName: "nod-krai" },
-  { id: "other", name: "その他・追加地域", fileName: "other" }
+  {
+    id: "other-1",
+    name: "その他1",
+    fileName: "other-1",
+    memo: "淵下宮"
+  },
+  {
+    id: "other-2",
+    name: "その他2",
+    fileName: "other-2",
+    memo: "層岩巨淵"
+  },
+  {
+    id: "other-3",
+    name: "その他3",
+    fileName: "other-3",
+    memo: "古の聖山"
+  },
+  {
+    id: "other-4",
+    name: "その他4",
+    fileName: "other-4",
+    memo: "霜月"
+  }
 ];
+
+// 追加したいときは、上の配列に次の形式を追加するだけでOK
+// { id: "other-4", name: "その他4", fileName: "other-4", memo: "メモ" }
