@@ -24,7 +24,8 @@ const chestData = [
   { area: "ナド・クライ2 ", chests: "229", seelie: "-", electroSeelie: "-", challenges: "-" },
   { area: "モンド2 ", chests: "222", seelie: "-", electroSeelie: "-", challenges: "37" },
   { area: "ナド・クライ3 ", chests: "224", seelie: "-", electroSeelie: "-", challenges: "-" },
-  { area: "スネージナヤ ", chests: "345", seelie: "13", electroSeelie: "-", challenges: "31" }
+  { area: "スネージナヤ1 ", chests: "345", seelie: "13", electroSeelie: "-", challenges: "31" }
+  { area: "スネージナヤ2 ", chests: "232", seelie: "27", electroSeelie: "-", challenges: "17" }
 ];
 
 const fishingData = [
